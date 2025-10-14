@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEJAKOM - Pembelajaran Sejarah</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --deep-space: #0a0e29;
+            --cosmic-blue: #1e3b70;
+            --cosmic-teal: #05d9e8;
+            --star-gold: #ffd700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: radial-gradient(ellipse at center, #1a2746 0%, #0a0e29 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            opacity: var(--opacity);
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: var(--opacity); }
+            50% { opacity: var(--opacity-half); }
+        }
+        
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,1));
+            border-radius: 50%;
+            animation: shoot 3s linear infinite;
+            opacity: 0;
+            transform: rotate(var(--angle));
+        }
+        
+        @keyframes shoot {
+            0% { 
+                transform: translateX(0) translateY(0) rotate(var(--angle)); 
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { 
+                transform: translateX(var(--distance)) translateY(0) rotate(var(--angle)); 
+                opacity: 0;
+            }
+        }
+        
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+            background: radial-gradient(circle, var(--color1), var(--color2), transparent 70%);
+            z-index: -1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 0 10px var(--cosmic-teal), 0 0 20px var(--cosmic-teal);
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .logo span {
+            color: var(--cosmic-teal);
+        }
+        
+        .year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--star-gold);
+            letter-spacing: 8px;
+            text-shadow: 0 0 10px var(--star-gold);
+            margin-bottom: 1rem;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            max-width: 600px;
+        }
+        
+        .cosmic-system {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            margin: 0 auto;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            border: 1px dashed rgba(5, 217, 232, 0.3);
+            animation: rotate 120s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .center-portal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1e3b70, #0a0e29);
+            box-shadow: 0 0 30px rgba(5, 217, 232, 0.5), 
+                        inset 0 0 20px rgba(5, 217, 232, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .center-portal::before {
+            content: '';
+            position: absolute;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 2px solid rgba(5, 217, 232, 0.5);
+            animation: pulse 3s infinite ease-in-out;
+        }
+        
+        .center-portal::after {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            animation: pulse 3s infinite ease-in-out 1.5s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        
+        .enter-button {
+            background: transparent;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            border: 2px solid var(--cosmic-teal);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px var(--cosmic-teal);
+            box-shadow: 0 0 15px rgba(5, 217, 232, 0.5);
+        }
+        
+        .enter-button:hover {
+            background: var(--cosmic-teal);
+            color: var(--deep-space);
+            text-shadow: none;
+            transform: scale(1.05);
+        }
+        
+        .enter-button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.3) 40%, rgba(255,255,255,0) 50%);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+        
+        .cosmic-module {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(30, 59, 112, 0.4);
+            border-radius: 50%;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(5, 217, 232, 0.3);
+            z-index: 5;
+            transition: all 0.4s ease;
+            opacity: 0.7;
+            cursor: not-allowed;
+            animation: glow-pulse 4s infinite ease-in-out;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(5, 217, 232, 0.2), inset 0 0 10px rgba(5, 217, 232, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(5, 217, 232, 0.5), inset 0 0 15px rgba(5, 217, 232, 0.3);
+            }
+        }
+        
+        .cosmic-module:hover {
+            transform: scale(1.1);
+            opacity: 1;
+            box-shadow: 0 0 30px rgba(5, 217, 232, 0.6), 
+                        inset 0 0 20px rgba(5, 217, 232, 0.4);
+        }
+        
+        .cosmic-module .icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 5px var(--cosmic-teal));
+        }
+        
+        .cosmic-module:hover .icon {
+            animation: wiggle 1s ease;
+            transform: scale(1.2);
+        }
+        
+        .cosmic-module .label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: white;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .cosmic-module:hover .label {
+            opacity: 1;
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-10deg); }
+            50% { transform: rotate(0); }
+            75% { transform: rotate(10deg); }
+        }
+
+        /* === GAYA BAHARU UNTUK PILIHAN MODUL === */
+        #choice-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .choice-button {
+            background: rgba(30, 59, 112, 0.4);
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            font-size: 1.3rem;
+            padding: 1.2rem 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(5, 217, 232, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px var(--cosmic-teal);
+            box-shadow: 0 0 15px rgba(5, 217, 232, 0.2), inset 0 0 10px rgba(5, 217, 232, 0.1);
+            width: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .choice-button:hover {
+            background: var(--cosmic-teal);
+            color: var(--deep-space);
+            text-shadow: none;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(5, 217, 232, 0.6);
+        }
+
+        .choice-button .icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            transition: transform 0.3s ease;
+        }
+
+        .choice-button:hover .icon {
+            transform: rotate(-15deg) scale(1.1);
+        }
+        /* === TAMAT GAYA BAHARU === */
+        
+        .footer {
+            width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #a0aec0;
+            margin-top: 2rem;
+            padding-bottom: 1rem;
+        }
+        
+        .pdpc-view .logo { font-size: 4rem; }
+        .pdpc-view .year { font-size: 1.7rem; }
+        .pdpc-view .tagline { font-size: 1.4rem; }
+        .pdpc-view .cosmic-module .label { font-size: 0.9rem; }
+        .pdpc-view .cosmic-module .icon { font-size: 2.5rem; }
+        .pdpc-view .cosmic-module { height: 120px; width: 120px; }
+        .pdpc-view .enter-button { font-size: 1.4rem; padding: 1rem 2rem; }
+
+        @media (max-width: 768px) {
+            .container { padding: 1.5rem; }
+            .header { margin-bottom: 2rem; }
+            .logo { font-size: 2.8rem; }
+            .year { font-size: 1.2rem; }
+            .tagline { font-size: 1rem; }
+            .cosmic-system {
+                width: 100%;
+                height: auto;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                margin-top: 1rem;
+            }
+            .orbit-ring { display: none; }
+            .center-portal {
+                position: relative;
+                transform: none;
+                top: auto;
+                left: auto;
+                margin: 1.5rem 0;
+                width: 150px;
+                height: 150px;
+            }
+            .center-portal::before, .center-portal::after {
+                width: 130px;
+                height: 130px;
+            }
+            .center-portal::after {
+                width: 110px;
+                height: 110px;
+            }
+            .cosmic-module {
+                position: relative !important;
+                margin: 1rem 0;
+                width: 100%;
+                max-width: 280px;
+                height: 100px;
+                border-radius: 16px;
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: 1rem 1.5rem;
+                opacity: 1;
+                animation: none;
+            }
+            .cosmic-module .icon {
+                margin-bottom: 0;
+                margin-right: 1rem;
+                font-size: 2rem;
+            }
+            .cosmic-module .label {
+                opacity: 1;
+                text-align: left;
+                font-size: 1rem;
+            }
+            
+            /* Penyesuaian responsif untuk pilihan modul */
+            #choice-container {
+                position: relative;
+                transform: none;
+                top: auto;
+                left: auto;
+                margin-top: 2rem;
+                width: 100%;
+            }
+            .choice-button {
+                width: 100%;
+                max-width: 320px;
+                font-size: 1.1rem;
+                padding: 1rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-bg" id="stars"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="logo">SEJA<span>KOM 2.0</span></h1> 
+            <div class="year">2025</div>
+            <p class="tagline" style="font-size: 1.3rem; color: white; margin-top: 1rem;">Meneroka Sejarah Islam dengan Pengalaman Berbeza</p>
+            <p class="tagline">Menjelajah sejarah merentasi dimensi masa dan ruang</p>
+        </div>
+        
+        <div class="cosmic-system">
+            <div class="orbit-ring"></div>
+            
+            <div class="center-portal">
+                <button class="enter-button">JOM MASUK</button>
+            </div>
+            
+            <div class="cosmic-module" id="module1">
+                <div class="icon">📊</div>
+                <div class="label">Infografik Sejarah</div>
+            </div>
+            <div class="cosmic-module" id="module2">
+                <div class="icon">📚</div>
+                <div class="label">Komik Tokoh Islam</div>
+            </div>
+            <div class="cosmic-module" id="module3">
+                <div class="icon">❓</div>
+                <div class="label">Kuiz Interaktif</div>
+            </div>
+            <div class="cosmic-module" id="module4">
+                <div class="icon">🎧</div>
+                <div class="label">Video & Audio Naratif</div>
+            </div>
+            <div class="cosmic-module" id="module5">
+                <div class="icon">🎮</div>
+                <div class="label">Permainan Sejarah</div>
+            </div>
+
+            <!-- === PAPARAN PILIHAN BAHARU (TERSEMBUNYI) === -->
+            <div id="choice-container" style="display: none;">
+                <button class="choice-button" id="modul-tokoh-btn">
+                    <span class="icon">🚀</span>
+                    Modul Tokoh
+                </button>
+                <button class="choice-button" id="sembang-tokoh-btn">
+                    <span class="icon">💬</span>
+                    Sembang Tokoh
+                </button>
+            </div>
+            <!-- === TAMAT PAPARAN PILIHAN BAHARU === -->
+        </div>
+        
+        <div class="footer">
+            © 2025 SEJAKOM - Platform Pembelajaran Sejarah Kosmik
+        </div>
+    </div>
+
+    <script>
+        // --- Skrip sedia ada untuk latar belakang kosmik ---
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.classList.add('star');
+            const size = Math.random() * 2 + 0.5;
+            const opacity = Math.random() * 0.5 + 0.5;
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.left = `${left}%`;
+            star.style.top = `${top}%`;
+            star.style.setProperty('--opacity', opacity);
+            star.style.setProperty('--opacity-half', opacity / 2);
+            star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+            starsContainer.appendChild(star);
+        }
+        for (let i = 0; i < 3; i++) {
+            const shootingStar = document.createElement('div');
+            shootingStar.classList.add('shooting-star');
+            const angle = Math.random() * 60 - 30;
+            const distance = Math.random() * 200 + 100;
+            shootingStar.style.left = `${Math.random() * 80 + 10}%`;
+            shootingStar.style.top = `${Math.random() * 50}%`;
+            shootingStar.style.width = `${Math.random() * 40 + 30}px`;
+            shootingStar.style.height = '2px';
+            shootingStar.style.setProperty('--angle', `${angle}deg`);
+            shootingStar.style.setProperty('--distance', `${distance}px`);
+            shootingStar.style.animationDelay = `${Math.random() * 10}s`;
+            shootingStar.style.animationDuration = `${Math.random() * 2 + 2}s`;
+            starsContainer.appendChild(shootingStar);
+        }
+        const colors = [['#05d9e8', '#1e3b70'], ['#ffd700', '#1e3b70'], ['#6236ff', '#0a0e29']];
+        const nebulaPositions = [{ left: '-10%', top: '10%' }, { left: '60%', top: '10%' }, { left: '30%', top: '60%' }];
+        for (let i = 0; i < 3; i++) {
+            const nebula = document.createElement('div');
+            nebula.classList.add('nebula');
+            const size = 300 + (i * 100);
+            const colorPair = colors[i];
+            nebula.style.width = `${size}px`;
+            nebula.style.height = `${size}px`;
+            nebula.style.left = nebulaPositions[i].left;
+            nebula.style.top = nebulaPositions[i].top;
+            nebula.style.setProperty('--color1', colorPair[0]);
+            nebula.style.setProperty('--color2', colorPair[1]);
+            starsContainer.appendChild(nebula);
+        }
+        
+        function positionModules() {
+            const modules = document.querySelectorAll('.cosmic-module');
+            const container = document.querySelector('.cosmic-system');
+            const containerRect = container.getBoundingClientRect();
+            const centerX = containerRect.width / 2;
+            const centerY = containerRect.height / 2;
+            const radius = window.innerWidth <= 768 ? 0 : 225;
+            if (window.innerWidth <= 768) {
+                modules.forEach((module, index) => {
+                    module.style.position = 'relative';
+                    module.style.left = 'auto';
+                    module.style.top = 'auto';
+                    module.style.transform = 'none';
+                    if (index > 0) { module.style.marginTop = '1rem'; } 
+                    else { module.style.marginTop = '0'; }
+                });
+            } else {
+                const angles = [270, 342, 54, 126, 198];
+                modules.forEach((module, index) => {
+                    const angle = angles[index] * (Math.PI / 180);
+                    const x = centerX + radius * Math.cos(angle) - 55;
+                    const y = centerY + radius * Math.sin(angle) - 55;
+                    module.style.position = 'absolute';
+                    module.style.left = `${x}px`;
+                    module.style.top = `${y}px`;
+                    module.style.marginTop = '0';
+                });
+            }
+        }
+        
+        window.addEventListener('load', () => {
+            setTimeout(positionModules, 100);
+        });
+        window.addEventListener('resize', positionModules);
+        
+        document.addEventListener('mousemove', (e) => {
+            if (window.innerWidth <= 768) return;
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                const depth = parseFloat(star.style.width) * 2;
+                const moveX = (mouseX - 0.5) * depth * 0.5;
+                const moveY = (mouseY - 0.5) * depth * 0.5;
+                star.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+            const nebulas = document.querySelectorAll('.nebula');
+            nebulas.forEach(nebula => {
+                const moveX = (mouseX - 0.5) * -15;
+                const moveY = (mouseY - 0.5) * -15;
+                nebula.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+        
+        // === LOGIK BAHARU UNTUK BUTANG DAN PAPARAN PILIHAN ===
+        
+        const enterButton = document.querySelector('.enter-button');
+        const centerPortal = document.querySelector('.center-portal');
+        const cosmicModules = document.querySelectorAll('.cosmic-module');
+        const orbitRing = document.querySelector('.orbit-ring');
+        const choiceContainer = document.getElementById('choice-container');
+        const modulTokohBtn = document.getElementById('modul-tokoh-btn');
+        const sembangTokohBtn = document.getElementById('sembang-tokoh-btn');
+
+        enterButton.addEventListener('click', () => {
+            // Sembunyikan elemen sedia ada dengan animasi
+            centerPortal.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+            centerPortal.style.opacity = '0';
+            centerPortal.style.transform = 'translate(-50%, -50%) scale(0.5)';
+            
+            if (orbitRing) {
+                orbitRing.style.transition = 'opacity 0.4s ease';
+                orbitRing.style.opacity = '0';
+            }
+
+            cosmicModules.forEach(module => {
+                module.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                module.style.opacity = '0';
+                // Kekalkan transform asal untuk versi desktop
+                if (window.innerWidth > 768) {
+                    module.style.transform = 'scale(0.5)';
+                }
+            });
+
+            // Selepas animasi selesai, tunjukkan pilihan baharu
+            setTimeout(() => {
+                centerPortal.style.display = 'none';
+                if(orbitRing) orbitRing.style.display = 'none';
+                cosmicModules.forEach(module => {
+                    module.style.display = 'none';
+                });
+                
+                choiceContainer.style.display = 'flex';
+                // Tambah sedikit lengah untuk memastikan transisi 'opacity' berfungsi
+                setTimeout(() => {
+                    choiceContainer.style.opacity = '1';
+                }, 20);
+
+            }, 400); // Masa mesti sama dengan tempoh transisi CSS
+        });
+
+        // Tambah event listener untuk butang pilihan baharu
+        modulTokohBtn.addEventListener('click', () => {
+            window.location.href = 'https://nurhafiza18.github.io/Sejakom/'; 
+        });
+
+        sembangTokohBtn.addEventListener('click', () => {
+            window.location.href = 'https://nurhafiza-18.github.io/TokohTalk/';
+        });
+
+        // --- Skrip sedia ada untuk 'shooting stars' ---
+        setInterval(() => {
+            const shootingStars = document.querySelectorAll('.shooting-star');
+            shootingStars.forEach(star => {
+                star.style.left = `${Math.random() * 80 + 10}%`;
+                star.style.top = `${Math.random() * 50}%`; 
+                star.style.setProperty('--angle', `${Math.random() * 60 - 30}deg`);
+                star.style.setProperty('--distance', `${Math.random() * 200 + 100}px`);
+            });
+        }, 8000);
+    </script>
+</body>
+</html>
